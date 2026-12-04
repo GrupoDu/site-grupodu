@@ -5,7 +5,7 @@ export const useCheckPathnameProduct = () => {
   const [productType, setProductType] = useState<string>("");
   const pathnameProduct = usePathname();
   const searchParams = useSearchParams();
-  const actualFilter = searchParams.get("filter") || "";
+  const actualFilter = searchParams.get("tags") || "";
   const actualFilterDecoded = decodeURIComponent(actualFilter);
 
   useEffect(() => {
