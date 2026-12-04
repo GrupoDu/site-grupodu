@@ -7,15 +7,13 @@ import { clearProductsFilter } from "@/utils/clearProductsFilter";
 import { usePathname } from "next/navigation";
 import { productsFiltersList } from "@/constants/productsFiltersList";
 
-export const FiltersSidebar = () => {
+export const FiltersSidebar = ({ tags }: { tags: string[] }) => {
   const pathname = usePathname();
 
   return (
     <div className={styles.filtersContainer}>
       <h3>Filtros</h3>
-      {productsFiltersList.map((filter, index) => (
-        <FilterBlock key={index} filters={filter} />
-      ))}
+      <FilterBlock tags={tags} />
       <Button type="button" click={() => clearProductsFilter(pathname)}>
         Limpar filtros
       </Button>
