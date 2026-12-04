@@ -40,7 +40,7 @@ const ProdutosPage = async () => {
       </div>
       <div className={styles.main}>
         <Suspense fallback={<Loading />}>
-          <FilterMobileContainer />
+          <FilterMobileContainer tags={tags} />
           <FiltersSidebar tags={tags} />
         </Suspense>
         <div className={styles.productsContainer}>
@@ -57,7 +57,9 @@ async function getProductsTags() {
   try {
     const URL = process.env.API_URL;
 
-    const res = await fetch(`${URL}/publicProduct/all`);
+    const res = await fetch(`${URL}/publicProduct/all`, {
+      next: { revalidate: 604800 },
+    });
 
     if (!res.ok) throw new Error("Erro ao buscar tags");
     const data: IResponsePayload<IPublicProduct[]> = await res.json();
