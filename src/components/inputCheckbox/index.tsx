@@ -1,37 +1,50 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
-import toast from "react-hot-toast";
-import { ChangeEvent } from "react";
+import styles from "./styles.module.scss";
+import {
+  ChangeEvent,
+  ChangeEventHandler,
+  Dispatch,
+  RefObject,
+  SetStateAction,
+} from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
-/**
- * Componente de input checkbox
- *
- * @param props
- * @param {string} props.value - valor do checkbox
- */
-export const InputCheckbox = ({ value }: { value: string }) => {
+export const InputCheckbox = ({
+  value,
+  valueListRef,
+}: {
+  value: string;
+  valueListRef: RefObject<string[]>;
+}) => {
   const router = useRouter();
   const pathname = usePathname();
-  const encodedValue = encodeURIComponent(value);
+  const searchParams = useSearchParams();
 
-  function handleCheckValue(e: ChangeEvent<HTMLInputElement>) {
-    const filterParams = new URLSearchParams();
+  const handleInputCheck = (e: ChangeEvent<HTMLInputElement>) => {
+    const params = new URLSearchParams(searchParams.toString());
 
     if (e.target.checked) {
-      filterParams.set("filter", encodedValue);
-      router.push(`${pathname}?${filterParams}`);
-      toast.success("Filtro aplicado.");
+      valueListRef.current.push(e.target.value);
+    } else {
+      clearValue(valueListRef, e.target.value);
     }
-  }
+
+    const listJoined = valueListRef.current.join(",");
+    const encodedUrl = encodeURIComponent(listJoined);
+    params.set("tags", encodedUrl);
+    router.push(`${pathname}?${params.toString()}`);
+  };
 
   return (
     <input
-      type="radio"
+      type={"checkbox"}
       value={value}
-      name="product-filter"
-      className="checkbox-product-type"
-      onChange={handleCheckValue}
+      onChange={(e) => handleInputCheck(e)}
     />
   );
 };
+
+function clearValue(valueListRef: RefObject<string[]>, value: string) {
+  valueListRef.current = valueListRef.current.filter((p) => p !== value);
+}
