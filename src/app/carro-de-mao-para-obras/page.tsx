@@ -45,7 +45,7 @@ export default function ProdutoPge() {
             <h2>Nossa linha completa de Carros de Mão</h2>
           </div>
           <div className={styles.products}>
-            <Main id="produtos" />
+            <Main id="produtos" targetProductType={"carro de mão"} />
           </div>
           <hr className={styles.hr} />
           <ContactProductsPageSection />
