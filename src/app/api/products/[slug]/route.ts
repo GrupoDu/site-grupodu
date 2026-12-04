@@ -14,7 +14,7 @@ export async function GET(
   if (!slug) return NextResponse.redirect(new URL("/api/products", req.url));
 
   try {
-    const payload = await getProductsByType(decodeURIComponent(slug));
+    const payload = await getProductsByTags(decodeURIComponent(slug));
 
     return NextResponse.json(payload, {
       headers: {
@@ -26,12 +26,12 @@ export async function GET(
   }
 }
 
-async function getProductsByType(
-  type: string
-): Promise<IResponsePayload<IProduct[]>> {
+async function getProductsByTags(
+  tags: string
+): Promise<IResponsePayload<IPublicProduct[]>> {
   const URL = process.env.API_URL;
-  const res = await fetch(`${URL}/productPublic/type/${type}`);
-  const data: IResponsePayload<IProduct[]> = await res.json();
+  const res = await fetch(`${URL}/publicProduct/tags?tags=${tags}`);
+  const data: IResponsePayload<IPublicProduct[]> = await res.json();
 
   if (!res.ok) throw new Error(data.message);
 
