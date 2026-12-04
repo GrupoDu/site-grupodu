@@ -36,7 +36,7 @@ async function sendProductRequest(
 export const FormProduto = () => {
   const [productRequestInfos, setProductRequestInfos] =
     useState<IProductRequest>(PRODUCT_INIT_SET);
-  const [products, setProducts] = useState<IProduct[]>([]);
+  const [products, setProducts] = useState<IPublicProduct[]>([]);
   const [isSending, setIsSending] = useState<boolean>(false);
   const productType = useCheckPathnameProduct();
   const productsData = useFetchProductsData(productType);
