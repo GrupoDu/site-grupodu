@@ -1,16 +1,16 @@
+.block {
+  border-top: 1px solid gray;
+  
+  .optionLabel {
+    opacity: .6; 
+    font-size: .9rem;
+  }
+}
+
 .filterBlock {
-  background-color: white;
-  box-shadow: 0 0 6px 0 rgba($color: #000000, $alpha: 0.2);
   box-sizing: border-box;
   border-radius: 4px;
   height: fit-content;
-
-  h4 {
-    background-color: #fbfbfb;
-    padding: 0.8rem;
-    border-top-left-radius: 4px;
-    border-top-right-radius: 4px;
-  }
 
   ul {
     display: flex;
