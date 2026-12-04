@@ -1,7 +1,7 @@
 "use client";
 
 import styles from "./styles.module.scss";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { LuImage, LuCheck } from "react-icons/lu";
 import { MdKeyboardArrowRight } from "react-icons/md";
 import Image from "next/image";
@@ -41,7 +41,6 @@ const ImageTemplate = () => {
 export const CardProductType = (props: CardProductTypeProps) => {
   const { titulo, href, buttonTxt, buttonScheme, bullets, productType } = props;
   const { isLoading } = useLoading();
-  const [produtos, setProdutos] = useState<IProduct[]>([]);
   const productsData = useFetchProductsData(productType);
 
   return (
@@ -76,7 +75,7 @@ function DisplayProductImage({
   productsData,
   titulo,
 }: {
-  productsData: IProduct[];
+  productsData: IPublicProduct[];
   titulo: string;
 }) {
   const { isLoading } = useLoading();
@@ -85,6 +84,8 @@ function DisplayProductImage({
   if (!isLoading && hasNoProducts) {
     return <ImageTemplate />;
   }
+
+  const images = extractImages(productsData);
 
   return (
     <Swiper
@@ -95,14 +96,10 @@ function DisplayProductImage({
       loop={true}
       autoplay={{ delay: 4000 }}
     >
-      {productsData.map((produto, index) => (
+      {images.map((image, index) => (
         <SwiperSlide key={index} className={styles.swiperSlide}>
           <Image
-            src={
-              produto.image.length > 10
-                ? produto.image
-                : "https://placehold.co/600x400"
-            }
+            src={image.length > 10 ? image : "https://placehold.co/600x400"}
             alt={titulo}
             className={styles.imagem}
             width={400}
@@ -113,4 +110,14 @@ function DisplayProductImage({
       ))}
     </Swiper>
   );
+}
+
+function extractImages(products: IPublicProduct[]) {
+  const images: string[] = [];
+
+  products.forEach((p) => {
+    images.push(...p.images);
+  });
+
+  return images;
 }
