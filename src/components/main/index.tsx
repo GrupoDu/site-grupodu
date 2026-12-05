@@ -20,13 +20,13 @@ export const Main = ({
     targetProductType ? targetProductType : productType
   );
   const { isLoading } = useLoading();
-  const isProductsEmpty = productsData.length > 0;
+  const isProductsEmpty = !productsData || productsData.length < 1;
   const productImage = (image: string[]) =>
     image.length < 1 ? ["https://placehold.net/600x600.png"] : image;
 
   if (isLoading) return <Loading />;
 
-  if (!isProductsEmpty) {
+  if (isProductsEmpty && !isLoading) {
     return (
       <main className={styles.main} id={id} style={{ display: "flex" }}>
         <div className={styles.emptyListText}>
