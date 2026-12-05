@@ -157,7 +157,7 @@ export const FormContact = () => {
             required
           ></textarea>
         </label>
-        <Button type="submit" className={styles.button} desativado={sending}>
+        <Button type="submit" className={styles.button} disabled={sending}>
           Enviar Mensagem <LuSend color="white" width={16} />
         </Button>
       </form>

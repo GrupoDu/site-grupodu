@@ -11,7 +11,7 @@ import { BaseButton } from "../types";
 interface ButtonProps extends BaseButton {
   width?: string;
   className?: string;
-  desativado?: boolean;
+  disabled?: boolean;
 }
 
 /**
@@ -21,14 +21,14 @@ interface ButtonProps extends BaseButton {
  * @see {ButtonProps}
  */
 export const Button = (props: ButtonProps) => {
-  const { children, type, click, href, border, width, className, desativado } =
+  const { children, type, click, href, border, width, className, disabled } =
     props;
 
   const hrefValue = href ? href : "#";
   const borderValue = border ? `1px solid ${border}` : "none";
   const widthValue = width ? width : "100%";
-  const cursorPointer = desativado ? "not-allowed" : "pointer";
-  const opacity = desativado ? 0.6 : 1;
+  const cursorPointer = disabled ? "not-allowed" : "pointer";
+  const opacity = disabled ? 0.6 : 1;
   const isLinkButton = type === "link";
   const isButton = type === "button" || type === "submit";
 
@@ -57,7 +57,7 @@ export const Button = (props: ButtonProps) => {
       type={type as "button" | "submit"}
       className={`${styles.button} ${className}`}
       style={buttonDynamicStyles}
-      disabled={desativado}
+      disabled={disabled}
     >
       {children}
     </button>

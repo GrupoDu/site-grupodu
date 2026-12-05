@@ -157,7 +157,7 @@ export const FormProduto = () => {
             }
           />
         </label>
-        <Button type="submit" desativado={isSending}>
+        <Button type="submit" disabled={isSending}>
           Solicitar produto
         </Button>
       </form>
