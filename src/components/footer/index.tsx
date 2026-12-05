@@ -47,7 +47,7 @@ export const Footer = () => {
     <div className={styles.footerContainer}>
       <div className={styles.upper}>
         <div className={styles.marcaGrupo}>
-          <h3>Grupo Du Car</h3>
+          <h4>Grupo Du Car</h4>
           <hr />
           <p>
             Eficiênca na sua obra, estilo no seu lar, e desempenho na sua
@@ -71,7 +71,7 @@ export const Footer = () => {
           </div>
         </div>
         <div className={styles.segmentos}>
-          <h3>Segmentos</h3>
+          <h4>Segmentos</h4>
           <hr />
           <ul>
             <li>
@@ -92,7 +92,7 @@ export const Footer = () => {
           </ul>
         </div>
         <div className={styles.servicos}>
-          <h3>Serviços</h3>
+          <h4>Serviços</h4>
           <hr />
           <ul>
             <li>
@@ -111,7 +111,7 @@ export const Footer = () => {
       <hr className={styles.hr} />
       <div className={styles.middle}>
         <div className={styles.infosContatos}>
-          <h3>Informações de Contato</h3>
+          <h4>Informações de Contato</h4>
           <hr />
           <div className={styles.contato}>
             <LuPhone color="#6592f1ff" className={styles.icon} />
@@ -127,7 +127,7 @@ export const Footer = () => {
           </div>
         </div>
         <div className={styles.linksRapidos}>
-          <h3>Links Rápidos</h3>
+          <h4>Links Rápidos</h4>
           <hr />
           <ul>
             <li>
@@ -153,7 +153,7 @@ export const Footer = () => {
           </ul>
         </div>
         <div className={styles.emailNovidade}>
-          <h3>Novidades</h3>
+          <h4>Novidades</h4>
           <hr />
           <p>Receba atualizações sobre nossos projetos e novidades do grupo</p>
           <div className={styles.inputEmail}>
