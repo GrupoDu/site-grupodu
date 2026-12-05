@@ -211,7 +211,9 @@ export const CandidateForm = () => {
             />
           </div>
           <div className={styles.inputField}>
-            <label htmlFor="contato">Contato (celular/fixo)</label>
+            <label className={styles.isRequired} htmlFor="contato">
+              Contato (celular/fixo)
+            </label>
             <input
               id="phone"
               type="tel"
