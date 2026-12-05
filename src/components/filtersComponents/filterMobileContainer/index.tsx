@@ -12,7 +12,7 @@ import { useEffect } from "react";
 import { ButtonDecoration } from "@/components/ui/buttons/buttonDecoration";
 
 /** Componente que renderiza um container de filtros para dispositivos móveis */
-export const FilterMobileContainer = () => {
+export const FilterMobileContainer = ({ tags }: { tags: string[] }) => {
   const { filterIsOpen, openFilterMobile, closeFilterMobile } =
     useHandleOpenFilterMobile();
   const pathname = usePathname();
@@ -29,7 +29,7 @@ export const FilterMobileContainer = () => {
       <div
         className={`${styles.filterBlockMobile} ${filterIsOpen && styles.filterMobileOpen}`}
       >
-        <FilterBlock filters={productsFiltersList[0]} />
+        <FilterBlock tags={tags} />
         <ButtonDecoration
           theme="#040826"
           border="#040826"

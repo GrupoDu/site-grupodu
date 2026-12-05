@@ -44,7 +44,7 @@ export default function ProdutoPge() {
             <MdKeyboardArrowDown className={styles.arrow} />
             <h2>Nossa linha completa de Plataformas de Trabalho</h2>
           </div>
-          <Main id="produtos" />
+          <Main id="produtos" targetProductType={"plataforma"} />
           <hr className={styles.hr} />
           <ContactProductsPageSection />
         </div>

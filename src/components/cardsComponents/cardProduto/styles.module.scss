@@ -1,18 +1,42 @@
 :root {
   --button-green: #35c23a;
-  --button-green-border: #3fab45;
+  --button-green-border: #269b2c;
 }
 
 .produtoContainer {
-  height: fit-content;
+  min-height: 20rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: .6rem;
-  box-shadow: 0 0 10px 0 rgba($color: #000000, $alpha: 0.2);
-  padding: 20px;
-  border-radius: 20px;
+  padding: .6rem;
+  gap: .4rem;
+  border-radius: 1rem;
   transition: all 0.3s ease-in-out;
+
+  .productInfo {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    gap: .4rem;
+    flex: 1;
+
+    .title {
+      display: flex;
+      gap: .4rem;
+      align-items: center;
+      
+      h4 {
+        width: fit-content;
+      }
+      
+      select {
+        padding: .2rem;
+        border: 1px solid gray;
+        border-radius: .6rem;
+        max-width: 10rem;
+      }
+    }
+  }
 
   &:hover {
     transform: translateY(-7px);
@@ -23,15 +47,41 @@
     display: flex;
     width: 100%;
     height: fit-content;
+    max-height: 280px;
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    border-radius: .8rem;
-
-    .imagemProduto {
-      object-fit: contain;
-      height: 20em;
-      width: 100%;
+    position: relative;
+    
+    .tags {
+      display: flex;
+      position: absolute;
+      top: 0;
+      left: 0;
+      max-width: 20rem;
+      flex-wrap: wrap;
+      gap: .4rem;
+      z-index: 11;
+      
+      .tag {
+        padding: .2rem .6rem;
+        border: 1px solid gray;
+        border-radius: .6rem;
+        font-size: .8rem;
+        background-color: rgba(255, 255, 255, .6);
+        backdrop-filter: blur(4px);
+        color: gray;
+        user-select: none;
+        cursor: default;
+        opacity: .6;
+        transition: all .2s ease-in-out;
+        
+        &:hover {
+          background-color: gray;
+          color: white;
+          opacity: 1;
+        }
+      }
     }
   }
 
@@ -57,40 +107,43 @@
     gap: 1em;
     display: flex;
     flex-direction: column;
-
-    .bullet {
-      box-sizing: border-box;
-      border-radius: 1em;
-      display: flex;
-      align-items: center;
-      gap: 0.6em;
-      transition: all 0.2s ease-in-out;
-      color: #353535;
-      height: 4em;
+    
+    p {
+      font-size: .9rem;
     }
   }
 
   .button {
     width: 100%;
     padding: 16px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    box-sizing: border-box;
-    border-radius: .8rem;
-    cursor: pointer;
-    outline: none;
     background-color: #35c23a;
     border: 1px solid var(--button-green-border);
-    color: white;
-    font-size: 16px;
-    transition: all 0.3s ease-in-out;
+    box-sizing: border-box;
+    border-radius: .6rem;
+    cursor: pointer;
+    outline: none;
+    transition: all .2s ease-in-out;
+        
+    span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+      transition: all 0.3s ease-in-out;
+      gap: 8px;
+      
+      .icon {
+        object-fit: contain;
+        width: 1.4em;
+        height: fit-content;
+      }
+    }
 
-    .icon {
-      object-fit: contain;
-      width: 1.4em;
-      height: fit-content;
+    .variant {
+      font-size: .8rem;
+      font-weight: 500;
+      text-align: center;
     }
 
     &:hover {
@@ -109,9 +162,9 @@
         height: 14em;
       }
     }
-    
+
     .button {
-      font-size: 1rem; 
+      font-size: 1rem;
     }
   }
 }

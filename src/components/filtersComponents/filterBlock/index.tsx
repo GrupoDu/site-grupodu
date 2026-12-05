@@ -1,8 +1,8 @@
 "use client";
 
 import styles from "./styles.module.scss";
-import React from "react";
-import { InputCheckbox } from "../../inputCheckbox";
+import React, { useRef } from "react";
+import { InputCheckbox } from "@/components/inputCheckbox";
 
 interface IFilter {
   company: string;
@@ -16,18 +16,22 @@ interface IFilter {
  * @param {IFilter} props.filters - Filtros de pesquisa
  * @see IFilter
  */
-export const FilterBlock = ({ filters }: { filters: IFilter }) => {
+export const FilterBlock = ({ tags }: { tags: string[] }) => {
+  const setTagsSelection = useRef<string[]>([]);
+
   return (
     <div className={styles.filterBlock}>
-      <h4>{filters.company}</h4>
-      <ul>
-        {filters.products.map((product, index) => (
-          <li key={index}>
-            <InputCheckbox value={product} />
-            <span>{product}</span>
-          </li>
-        ))}
-      </ul>
+      <div className={styles.block}>
+        <span className={styles.optionLabel}>Tags</span>
+        <ul>
+          {tags.map((tag, index) => (
+            <li key={index}>
+              <InputCheckbox valueListRef={setTagsSelection} value={tag} />
+              <span>{tag}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 };

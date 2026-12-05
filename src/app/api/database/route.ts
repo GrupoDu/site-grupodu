@@ -5,7 +5,7 @@ import { errorResponse } from "@/utils/errorResponse";
 import { CACHE_CONTROL_DIRECTIVES } from "@/constants/cacheControlDirectives.constant";
 
 interface IProductResponse {
-  products: IProduct[];
+  products: IPublicProduct[];
   error?: PostgrestError | null;
 }
 
@@ -32,7 +32,7 @@ async function getProducts(): Promise<IProductResponse> {
   const { data, error } = await supabase.from("products").select("*");
 
   return {
-    products: data as IProduct[],
+    products: data as IPublicProduct[],
     error,
   };
 }

@@ -1,9 +1,6 @@
 import { errorResponse } from "@/utils/errorResponse";
 import { NextResponse } from "next/server";
 import { CACHE_CONTROL_DIRECTIVES } from "@/constants/cacheControlDirectives.constant";
-import { supabaseClient } from "@/services/supabaseClient.service";
-import { PostgrestError } from "@supabase/supabase-js";
-import { IProductResponse } from "@/app/api/products/productResponse.interface";
 import { IResponsePayload } from "@/@types/responsePayload.interface";
 
 export async function GET() {
@@ -21,10 +18,10 @@ export async function GET() {
   }
 }
 
-async function getProducts(): Promise<IResponsePayload<IProduct[]>> {
+async function getProducts(): Promise<IResponsePayload<IPublicProduct[]>> {
   const URL = process.env.API_URL;
-  const res = await fetch(`${URL}/productPublic/all`);
-  const data: IResponsePayload<IProduct[]> = await res.json();
+  const res = await fetch(`${URL}/publicProduct/all`);
+  const data: IResponsePayload<IPublicProduct[]> = await res.json();
 
   if (!res.ok) throw new Error(data.message);
 

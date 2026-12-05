@@ -3,17 +3,26 @@
 import { CardProduto } from "../cardsComponents/cardProduto";
 import styles from "./styles.module.scss";
 import Loading from "../loading";
-import { useCheckPathnameProduct } from "@/hooks/useCheckPathnameProduct";
 import { useFetchProductsData } from "@/hooks/useFetchProductsData";
 import { useLoading } from "@/hooks/useLoading";
+import { useSearchParams } from "next/navigation";
 
-export const Main = ({ id }: { id: string }) => {
-  const productType = useCheckPathnameProduct();
-  const productsData = useFetchProductsData(productType);
+export const Main = ({
+  id,
+  targetProductType,
+}: {
+  id: string;
+  targetProductType?: string;
+}) => {
+  const searchParams = useSearchParams();
+  const productType = searchParams.get("tags") ?? "";
+  const productsData = useFetchProductsData(
+    targetProductType ? targetProductType : productType
+  );
   const { isLoading } = useLoading();
   const isProductsEmpty = productsData.length > 0;
-  const productImage = (image: string) =>
-    image.length < 10 ? "https://placehold.net/600x600.png" : image;
+  const productImage = (image: string[]) =>
+    image.length < 1 ? ["https://placehold.net/600x600.png"] : image;
 
   if (isLoading) return <Loading />;
 
@@ -22,7 +31,8 @@ export const Main = ({ id }: { id: string }) => {
       <main className={styles.main} id={id} style={{ display: "flex" }}>
         <div className={styles.emptyListText}>
           <h3>
-            Nenhum produto encontrado da categoria {productType} encontrado.
+            Nenhum produto encontrado da categoria{" "}
+            {decodeURIComponent(productType)} encontrado.
           </h3>
         </div>
       </main>
@@ -34,11 +44,12 @@ export const Main = ({ id }: { id: string }) => {
       {productsData.map((product) => (
         <CardProduto
           key={product.uuid}
-          nomeProduto={product.name}
-          imagemProduto={productImage(product.image)}
-          descricaoProduto={product.description}
-          altImagem={product.type}
-          caracteristicas={product.features}
+          productName={product.name}
+          images={productImage(product.images)}
+          description={product.description}
+          features={product.features}
+          variants={product.variants}
+          tags={product.tags}
         />
       ))}
     </main>

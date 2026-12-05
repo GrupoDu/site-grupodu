@@ -6,8 +6,11 @@ import { FiltersSidebar } from "@/components/filtersComponents/filtersSidebar";
 import { Suspense } from "react";
 import Loading from "@/components/loading";
 import { FilterMobileContainer } from "@/components/filtersComponents/filterMobileContainer";
+import { IResponsePayload } from "@/@types/responsePayload.interface";
 
-const ProdutosPage = () => {
+const ProdutosPage = async () => {
+  const tags = (await getProductsTags()) ?? [];
+
   return (
     <div className={styles.pageContainer}>
       <div className={styles.header}>
@@ -37,8 +40,8 @@ const ProdutosPage = () => {
       </div>
       <div className={styles.main}>
         <Suspense fallback={<Loading />}>
-          <FilterMobileContainer />
-          <FiltersSidebar />
+          <FilterMobileContainer tags={tags} />
+          <FiltersSidebar tags={tags} />
         </Suspense>
         <div className={styles.productsContainer}>
           <Suspense fallback={<Loading />}>
@@ -49,5 +52,38 @@ const ProdutosPage = () => {
     </div>
   );
 };
+
+async function getProductsTags() {
+  try {
+    const URL = process.env.API_URL;
+
+    const res = await fetch(`${URL}/publicProduct/all`, {
+      next: { revalidate: 604800 },
+    });
+
+    if (!res.ok) throw new Error("Erro ao buscar tags");
+    const data: IResponsePayload<IPublicProduct[]> = await res.json();
+
+    return extractTags(data.data);
+  } catch (e) {
+    console.error((e as Error).message);
+  }
+}
+
+function extractTags(products: IPublicProduct[]) {
+  const tags: string[] = [];
+
+  products.forEach((product) => {
+    product.tags.forEach((t) => {
+      if (!hasTag(t, tags)) tags.push(t);
+    });
+  });
+
+  return tags;
+}
+
+function hasTag(tag: string, extractedTags: string[]) {
+  return extractedTags.includes(tag);
+}
 
 export default ProdutosPage;

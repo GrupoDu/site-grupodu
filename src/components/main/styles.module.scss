@@ -1,7 +1,8 @@
 .main {
   grid-template-columns: repeat(3, 1fr);
+  padding-right: .4rem;
   flex: 1;
-  gap: 20px 20px;
+  gap: .8rem 0;
   margin-bottom: 40px;
 
   .emptyListText {
@@ -17,12 +18,16 @@
   }
 }
 
-@media screen and (min-width: 320px) and (max-width: 480px) {
+@media screen and (min-width: 700px) and (max-width: 1160px) {
   .main {
-    display: flex;
-    flex-direction: column;
-    padding: 30px;
-    padding-top: 0;
+    grid-template-columns: repeat(2, 1fr);
+  } 
+}
+
+@media screen and (min-width: 320px) and (max-width: 700px) {
+  .main {
+    grid-template-columns: repeat(1, 1fr);
+    padding: 20px;
     gap: 40px 20px;
   }
 }

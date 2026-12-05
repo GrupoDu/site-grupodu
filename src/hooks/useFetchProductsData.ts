@@ -4,7 +4,7 @@ import { IResponsePayload } from "@/@types/responsePayload.interface";
 import { useLoading } from "@/hooks/useLoading";
 
 export const useFetchProductsData = (productType?: string) => {
-  const [productsData, setProductsData] = useState<IProduct[]>([]);
+  const [productsData, setProductsData] = useState<IPublicProduct[]>([]);
   const { setIsLoading } = useLoading();
 
   useEffect(() => {
@@ -15,7 +15,7 @@ export const useFetchProductsData = (productType?: string) => {
         const response = await fetch(
           productType ? `/api/products/${productType}` : "/api/products"
         );
-        const data: IResponsePayload<IProduct[]> = await response.json();
+        const data: IResponsePayload<IPublicProduct[]> = await response.json();
         setProductsData(data.data);
       } catch (err) {
         const error = err as Error;

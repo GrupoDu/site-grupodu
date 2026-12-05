@@ -14,13 +14,14 @@ declare module "@/app/globals.scss" {
 }
 
 declare global {
-  interface IProduct {
+  interface IPublicProduct {
     uuid: string;
     name: string;
     description: string;
-    type: string;
-    image: string;
+    images: string[];
     features: string[];
+    variants: string[];
+    tags: string[];
   }
 }
 
