@@ -27,7 +27,7 @@ export const FilterBlock = ({ tags }: { tags: string[] }) => {
           {tags.map((tag, index) => (
             <li key={index}>
               <InputCheckbox valueListRef={setTagsSelection} value={tag} />
-              <span>{tag}</span>
+              <span>{formatTagName(tag)}</span>
             </li>
           ))}
         </ul>
@@ -35,3 +35,7 @@ export const FilterBlock = ({ tags }: { tags: string[] }) => {
     </div>
   );
 };
+
+function formatTagName(tag: string) {
+  return `${tag[0].toUpperCase()}${tag.slice(1)}`;
+}
